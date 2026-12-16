@@ -1,0 +1,23 @@
+{
+  "marketplace": "bigfix-inventory-local",
+  "manifest": {
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "name": "bigfix-inventory-skill",
+    "version": "1.0.0",
+    "description": "Inventory signature authoring",
+    "extensions": {
+      "com.openai": {
+        "interface": {
+          "displayName": "BigFix Inventory",
+          "shortDescription": "Inventory signature authoring"
+        }
+      }
+    }
+  },
+  "files": {
+    "SKILL.md": "skills/bigfix-inventory-skill/SKILL.md",
+    "reference": "skills/bigfix-inventory-skill/reference",
+    "examples": "skills/bigfix-inventory-skill/examples",
+    "scripts": "skills/bigfix-inventory-skill/scripts"
+  }
+}

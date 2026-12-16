@@ -26,3 +26,33 @@ The skill is self-contained; no repository-level `AGENTS.md` is required to use 
 
 Adapted from [jgstew/bigfix-content `scanner_signatures/`](https://github.com/jgstew/bigfix-content/tree/main/scanner_signatures)
 (The Unlicense). See [scripts/SOURCE.md](scripts/SOURCE.md).
+
+## Use as a Codex plugin
+
+Build and register the plugin from the root of this checkout. The checkout can
+be in any directory. The commands below use PowerShell.
+
+
+```powershell
+python scripts/build-codex-plugin.py
+codex plugin marketplace add (Resolve-Path ./build/codex).Path
+codex plugin add bigfix-inventory-skill@bigfix-inventory-local
+```
+
+Start a new Codex session in any project. After source changes, rerun the build
+and `codex plugin add`. To check the installation, run
+`codex plugin list --marketplace bigfix-inventory-local`. If you move the checkout, run `codex plugin marketplace remove bigfix-inventory-local`
+to clear the old location, then rerun the build and registration commands
+from the moved checkout.
+
+The package includes the signature references, examples, linter, and CIT
+harnesses. Use Python 3.10+ for linting. Follow
+[testing.md](reference/testing.md) to configure a CIT scanner for live tests.
+Select **BigFix Inventory** or ask Codex to review a software signature.
+
+### Private ChatGPT package
+
+From this checkout, run `python scripts/build-codex-plugin.py --profile chatgpt`.
+Upload `build/chatgpt/bigfix-inventory-skill.zip` with Plugin Creator to create or update a
+private plugin. Local validators and scanners require an execution environment
+that can run them.
